@@ -412,8 +412,9 @@ textarea#input::placeholder { color: var(--ph); }
 .detail h3 .pill { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: rgba(56,225,255,0.12); color: var(--cyan); }
 .detail h3 .pill.alert { background: rgba(255,71,87,0.18); color: var(--mood-neg); }
 .evi-title, .kb-title { font-size: 12px; color: var(--txt-dim); margin: 12px 0 6px; letter-spacing: .5px; }
-ul.evi { margin: 0; padding-left: 18px; }
-ul.evi li { font-size: 13px; color: var(--evi-txt); line-height: 1.7; margin: 3px 0; }
+ol.evi { margin: 0; padding-left: 24px; list-style: decimal; }
+ol.evi li { font-size: 13px; color: var(--evi-txt); line-height: 1.7; margin: 3px 0; }
+ol.evi li::marker { font-weight: 700; color: var(--cyan); }
 .kb-card { background: var(--code-bg); border-left: 3px solid var(--cyan); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 13px; line-height: 1.7; }
 .kb-card .c { color: var(--cyan-soft); }
 .kb-card .m { color: var(--kb-m); }

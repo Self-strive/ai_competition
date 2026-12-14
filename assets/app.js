@@ -50,7 +50,7 @@
     if (!b) { showHome(); return; }
     currentBatchId = id;
     showView("result");
-    resultTitle.textContent = "📊 「" + b.name + "」· 分析结果";
+    resultTitle.textContent = "「" + b.name + "」· 分析结果";
     renderBatchResult(b);
     window.scrollTo(0, 0);
     // 批量检测完成 → 触发一次边框葡萄雨 / 流星（仅当本次由提交触发）
@@ -214,7 +214,7 @@
       ' <span class="pill' + (r.alert ? " alert" : "") + '">' + r.kano + "</span>";
 
     var evi = r.samples.length
-      ? "<ul class='evi'>" + r.samples.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"
+      ? "<ol class='evi'>" + r.samples.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>"
       : "<div class='empty-tip'>该维度暂无典型负面评论样本</div>";
 
     var kbHtml = "";
@@ -232,9 +232,9 @@
     }
 
     detailBody.innerHTML =
-      "<div class='evi-title'>📌 真实负面评论证据（可追溯，非 AI 编造 · " + r.neg + "/" + r.mention + " 条负面）</div>" +
+      "<div class='evi-title'>真实负面评论证据（可追溯，非 AI 编造 · " + r.neg + "/" + r.mention + " 条负面）</div>" +
       evi +
-      "<div class='kb-title'>🔧 改进建议（来自农产品改进措施知识库）</div>" +
+      "<div class='kb-title'>改进建议（来自农产品改进措施知识库）</div>" +
       kbHtml;
     detailBody.classList.remove("pop"); void detailBody.offsetWidth; detailBody.classList.add("pop");
   }

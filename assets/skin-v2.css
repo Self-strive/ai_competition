@@ -1,0 +1,247 @@
+/* ===========================================================
+   skin-v2.css —— 平台风改版皮肤（参考 华为 / 赛氪 / bigdata1234）
+   设计：青绿主色 + 白卡片 + 顶部公告条 + 首屏数据看板
+   原则：只覆盖视觉，不改任何功能 ID / JS / 葡萄动效
+   加载顺序：必须在 style.css 之后
+   =========================================================== */
+
+:root {
+  --v2-primary: #0e9f8c;
+  --v2-primary-d: #0a7f70;
+  --v2-primary-l: #17b6a1;
+  --v2-accent: #d81e2c;
+  --v2-ink: #16232f;
+  --v2-ink-2: #53657a;
+  --v2-line: #e3eaf0;
+  --v2-card: #ffffff;
+  --v2-page: #f4f8fa;
+  --v2-shadow: 0 8px 28px rgba(16, 92, 84, 0.08), 0 2px 8px rgba(16, 42, 60, 0.04);
+
+  --primary-grad: linear-gradient(135deg, #17b6a1, #0a7f70);
+  --primary-fg: #ffffff;
+  --cyan: #0e9f8c;
+  --cyan-soft: #2bb6a4;
+  --glow: 0 6px 20px rgba(14, 159, 140, 0.25);
+  --page-bg: linear-gradient(180deg, #f4f8fa 0%, #eef4f7 100%) fixed;
+  --txt: #16232f;
+  --txt-dim: #53657a;
+}
+
+/* 夜间：深青平台风（不再是霓虹深空） */
+html[data-theme="dark"] {
+  --v2-primary: #2dd4bf;
+  --v2-primary-d: #0f9f8e;
+  --v2-primary-l: #5eead4;
+  --v2-accent: #ff5a67;
+  --v2-ink: #e6f1ef;
+  --v2-ink-2: #9fb4b3;
+  --v2-line: rgba(122, 200, 190, 0.18);
+  --v2-card: rgba(19, 38, 39, 0.92);
+  --v2-page: #0d1b1d;
+  --v2-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --primary-grad: linear-gradient(135deg, #17b6a1, #0b7d70);
+  --primary-fg: #041b18;
+  --cyan: #2dd4bf;
+  --cyan-soft: #7ee0d0;
+  --glow: 0 6px 20px rgba(45, 212, 191, 0.28);
+  --page-bg: linear-gradient(180deg, #102225 0%, #0b1719 100%) fixed;
+  --txt: #e6f1ef;
+  --txt-dim: #9fb4b3;
+}
+
+/* 日间：显式声明，保证切换后仍是干净平台风 */
+html[data-theme="light"] {
+  --v2-primary: #0e9f8c;
+  --v2-primary-d: #0a7f70;
+  --v2-primary-l: #17b6a1;
+  --v2-accent: #d81e2c;
+  --v2-ink: #16232f;
+  --v2-ink-2: #53657a;
+  --v2-line: #e3eaf0;
+  --v2-card: #ffffff;
+  --v2-page: #f4f8fa;
+  --v2-shadow: 0 8px 28px rgba(16, 92, 84, 0.08), 0 2px 8px rgba(16, 42, 60, 0.04);
+  --primary-grad: linear-gradient(135deg, #17b6a1, #0a7f70);
+  --primary-fg: #ffffff;
+  --cyan: #0e9f8c;
+  --cyan-soft: #2bb6a4;
+  --page-bg: linear-gradient(180deg, #f4f8fa 0%, #eef4f7 100%) fixed;
+  --txt: #16232f;
+  --txt-dim: #53657a;
+}
+
+/* 关掉原深空装饰层（星空/银河/极光/网格），换干净平台底 */
+html::before, html::after, body::before, body::after { display: none !important; }
+html, body { background: var(--page-bg) !important; }
+
+/* ---------- 顶栏（在原 nav 上微调，不动 ID/结构） ---------- */
+.topnav { top: 0 !important; background: var(--v2-card) !important; box-shadow: 0 2px 16px rgba(16, 42, 60, .08) !important; }
+.nav-item, .nav-theme { color: var(--v2-ink-2) !important; border-color: var(--v2-line) !important; background: var(--v2-card) !important; }
+.nav-home, .nav-item.active { color: var(--v2-primary) !important; border-color: var(--v2-primary) !important; background: rgba(14, 159, 140, .08) !important; }
+.nav-theme.on { color: var(--v2-primary) !important; border-color: var(--v2-primary) !important; }
+
+.wrap { padding-top: 84px !important; }
+
+/* ---------- 赛氪式青绿首屏 ---------- */
+header.top { display: none !important; margin: 0 !important; height: 0 !important; overflow: hidden !important; }
+.v2-hero {
+  position: relative; overflow: hidden; border-radius: 20px;
+  background: linear-gradient(118deg, #0b8f80 0%, #12ad9b 45%, #0f9aa6 100%);
+  box-shadow: 0 14px 40px rgba(11, 143, 128, .22);
+  padding: 38px 42px 30px; margin-bottom: 22px; color: #fff;
+}
+html[data-theme="dark"] .v2-hero { background: linear-gradient(118deg, #0a6f66 0%, #0e8f83 45%, #0c7f8c 100%); }
+.v2-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(620px 260px at 88% -10%, rgba(255, 255, 255, .18), transparent 62%),
+    radial-gradient(420px 220px at 8% 110%, rgba(255, 255, 255, .12), transparent 60%);
+}
+.v2-hero::after {
+  content: ""; position: absolute; right: -40px; top: -60px; width: 320px; height: 320px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 46px rgba(255, 255, 255, .05), 0 0 0 96px rgba(255, 255, 255, .035);
+}
+.v2-hero-inner { position: relative; z-index: 1; }
+/* 首屏顶部小标签「AI · 营销传播赛道三 · 零成本可复算」已按 20261214 反馈移除 */
+
+.v2-title {
+  font-size: 56px; line-height: 1.16; margin: 0 0 16px; font-weight: 800; letter-spacing: 2px;
+  text-align: center; text-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+}
+.v2-lead { font-size: 18px; line-height: 1.85; margin: 0 0 26px; color: rgba(255, 255, 255, .96); max-width: 100%; }
+.v2-quick { display: flex; flex-direction: column; gap: 12px; margin: 0; width: 100%; }
+.v2-quick-item {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 15px 10px; border-radius: 14px; font-size: 15px; font-weight: 600; text-decoration: none;
+  color: #fff; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .32);
+  transition: background .18s, transform .18s; cursor: pointer; font-family: inherit;
+  -webkit-appearance: none; appearance: none; line-height: 1.4; white-space: nowrap;
+}
+.v2-quick-item:hover { background: rgba(255, 255, 255, .3); transform: translateY(-2px); color: #fff; }
+.v2-quick-item:active { transform: translateY(0); }
+/* 强调「开始分析」：实心白底 + 青绿字，作为胶囊区的主行动按钮 */
+.v2-quick-item.v2-quick-run {
+  background: #fff; color: var(--v2-primary-d); font-weight: 700;
+  border-color: #fff; box-shadow: 0 8px 22px rgba(4, 62, 56, .26);
+  padding: 17px 10px;
+}
+.v2-quick-item.v2-quick-run:hover { background: #f2fffc; color: var(--v2-primary-d); }
+/* 四项数据横向等分、铺满整行（20261214 反馈：充分填充大红框；再次放大填满） */
+.v2-stats { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 10px; align-items: flex-end; border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 28px; }
+.v2-stats > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.v2-stats b { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: 1px; }
+.v2-stats span { font-size: 15px; color: rgba(255, 255, 255, .9); letter-spacing: 1px; white-space: nowrap; }
+/* 「向下看解析结果」与右侧悬浮「去分析 / 顶部」已按 20261214 反馈移除 */
+
+
+/* ---------- 白色内容卡片 ---------- */
+.panel {
+  background: var(--v2-card) !important; border: 1px solid var(--v2-line) !important;
+  border-radius: 16px !important; box-shadow: var(--v2-shadow) !important;
+  backdrop-filter: none !important; padding: 22px !important;
+}
+.section-title { color: var(--v2-ink) !important; font-weight: 700; letter-spacing: 1px; }
+.section-title::before { background: linear-gradient(var(--v2-primary), var(--v2-primary-l)) !important; width: 5px !important; }
+.hint { color: var(--v2-ink-2) !important; }
+textarea#input, .field input[type=text], #collectInput {
+  background: #fbfdfd !important; border: 1px solid var(--v2-line) !important; color: var(--v2-ink) !important;
+}
+html[data-theme="dark"] textarea#input, html[data-theme="dark"] .field input[type=text], html[data-theme="dark"] #collectInput { background: rgba(255, 255, 255, .04) !important; }
+
+/* ---------- 按钮 ---------- */
+.btn { border-color: var(--v2-line) !important; color: var(--v2-primary) !important; background: rgba(14, 159, 140, .06) !important; }
+.btn:hover { background: rgba(14, 159, 140, .14) !important; }
+.btn-primary { background: var(--primary-grad) !important; color: var(--primary-fg) !important; box-shadow: 0 8px 22px rgba(14, 159, 140, .28) !important; font-weight: 700 !important; }
+.btn-ocr { background: linear-gradient(135deg, #7c6cf0, #5a4fd6) !important; }
+.tag-cloud { background: linear-gradient(90deg, #0e9f8c, #38bdf8) !important; }
+
+/* ---------- 结果区 ---------- */
+.verdict { background: rgba(14, 159, 140, .07) !important; border-color: rgba(14, 159, 140, .28) !important; color: var(--v2-ink) !important; }
+.res-page-head, .result-page-head { border-left-color: var(--v2-primary) !important; color: var(--v2-ink) !important; text-shadow: none !important; }
+.rank-no { color: var(--v2-primary) !important; }
+.rank-row.active { border-color: var(--v2-primary) !important; background: rgba(14, 159, 140, .10) !important; }
+.kb-card { border-left-color: var(--v2-primary) !important; }
+footer.foot { color: var(--v2-ink-2) !important; }
+
+/* ---------- 弹窗/灯箱 ---------- */
+.modal, .lb-modal { background: var(--v2-card) !important; border-color: var(--v2-line) !important; color: var(--v2-ink) !important; }
+.modal-head, .lb-head { background: rgba(14, 159, 140, .08) !important; color: var(--v2-ink) !important; }
+.lb-text { background: #f4f8f8 !important; color: var(--v2-ink) !important; }
+html[data-theme="dark"] .lb-text { background: rgba(255, 255, 255, .05) !important; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 820px) {
+  .v2-hero { padding: 26px 22px 22px; border-radius: 16px; }
+  /* 手机端：标题与数据两块整体页面居中 */
+  .v2-hero-copy { text-align: center; }
+  .v2-title { font-size: 28px; letter-spacing: 1px; }
+  .v2-lead { font-size: 13.5px; }
+  .v2-stats { flex-wrap: wrap; justify-content: center; gap: 16px 26px; }
+  .v2-stats > div { flex: 0 1 auto; min-width: 88px; }
+  .v2-stats b { font-size: 40px; }
+  .v2-stats span { font-size: 14px; }
+  .v2-announce-inner { padding: 0 12px; gap: 8px; font-size: 11px; }
+  .wrap { padding-top: 84px !important; }
+}
+
+/* ---------- 首屏左右两栏：左介绍 / 右操作台（20261214） ---------- */
+.v2-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 152px 420px; gap: 22px; align-items: center; }
+.v2-hero-copy { min-width: 0; }
+/* 中间操作列：三个按钮纵向排布，填满首屏中部空白 */
+.v2-hero-actions { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+.v2-hero-card {
+  position: relative; z-index: 2; background: var(--v2-card); color: var(--v2-ink);
+  border: 1px solid rgba(255, 255, 255, .55); border-radius: 16px; padding: 18px 18px 14px;
+  box-shadow: 0 16px 40px rgba(4, 62, 56, .28);
+}
+html[data-theme="dark"] .v2-hero-card { border-color: rgba(122, 200, 190, .28); }
+.v2-card-title { font-size: 15px; font-weight: 800; letter-spacing: .5px; margin-bottom: 12px; color: var(--v2-primary-d); }
+.v2-hero-card .io-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
+/* 评论框：参考 haodili.com 的淡青绿底 #e8f4f1，深色文字，聚焦时青绿描边 */
+.v2-hero-card textarea#input {
+  min-height: 210px; height: 210px; resize: vertical;
+  background: #eef7f5 !important; color: var(--v2-ink) !important;
+  border: 1px solid #cfe6e1 !important; border-radius: 12px !important;
+  padding: 12px 14px; line-height: 1.7; font-size: 13px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.v2-hero-card textarea#input::placeholder { color: #7c9a95; }
+/* 示例占位态：文字呈灰色，用户一开始输入即自动清空并恢复普通文字色（仿 haodili 输入习惯） */
+.v2-hero-card textarea#input.is-placeholder { color: #7c9a95 !important; }
+html[data-theme="dark"] .v2-hero-card textarea#input.is-placeholder { color: #8fb0aa !important; }
+.v2-hero-card textarea#input:focus {
+  border-color: var(--v2-primary) !important; outline: none !important;
+  box-shadow: 0 0 0 3px rgba(14, 159, 140, .14);
+}
+html[data-theme="dark"] .v2-hero-card textarea#input {
+  background: rgba(45, 212, 191, .08) !important; border-color: rgba(122, 200, 190, .3) !important;
+}
+.v2-hero-card .side-tools { gap: 8px; }
+.v2-hero-card .side-tools .field label { color: var(--v2-ink-2); }
+/* 隐藏原大葡萄提交载体：保留 id 供 app.js / grape.js 绑定，视觉移除 */
+.runBtn-proxy { display: none !important; }
+@media (max-width: 1080px) {
+  .v2-hero-inner { grid-template-columns: 1fr; gap: 18px; }
+  /* 单栏/手机端：标题区与数据区整体居中（20261214 反馈） */
+  .v2-hero-copy { text-align: center; }
+  .v2-stats { justify-content: center; gap: 16px 26px; }
+  .v2-stats > div { flex: 0 1 auto; min-width: 92px; }
+  .v2-hero-card { width: 100%; max-width: 560px; justify-self: center; }
+  .v2-quick { flex-direction: row; flex-wrap: wrap; }
+  .v2-quick-item { flex: 1 1 auto; min-width: 130px; }
+}
+/* 中等宽度下单栏，标题适当回收，避免挤出两行 */
+@media (min-width: 821px) and (max-width: 1080px) {
+  .v2-title { font-size: 42px; }
+  .v2-lead { font-size: 16px; }
+}
+/* 窄屏：按钮字号回收 */
+@media (max-width: 820px) {
+  .v2-quick-item { font-size: 13.5px; padding: 11px 8px; }
+  .v2-quick-item.v2-quick-run { padding: 12px 8px; }
+}
+
+/* ---------- 隐藏底部采集按钮组（与上方入口重复，20261214） ---------- */
+.collect-btns { display: none !important; }

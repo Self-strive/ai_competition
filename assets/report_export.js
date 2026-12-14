@@ -235,7 +235,7 @@
     var blocks = rows.map(function (r) {
       var samples = Array.isArray(r.samples) ? r.samples.filter(Boolean) : [];
       var evi = samples.length
-        ? '<ul class="evi">' + samples.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>'
+        ? '<ol class="evi">' + samples.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>'
         : '<p class="empty">该维度暂无典型负面评论样本。</p>';
       var kb = Array.isArray(r.kb) ? r.kb.slice(0, 4) : [];
       var kbHtml = kb.length
@@ -256,7 +256,6 @@
         ' · 占比 ' + pct(r.neg_rate) + '% · 紧迫度 ' +
         (isFinite(num(r.score, NaN)) ? num(r.score).toFixed(3) : "—") + '</span></div>' +
         '<div class="dim-cols"><div class="dim-col">' +
-        '<h4>📌 真实负面评论证据</h4>' +
         '<p class="col-note">逐字引用输入评论，可追溯，非生成内容。</p>' + evi +
         '</div><div class="dim-col"><h4>🔧 改进建议</h4>' +
         '<p class="col-note">来自农产品改进措施知识库与冷链 / 分级国标。</p>' + kbHtml +
@@ -291,10 +290,8 @@
     'html,body{margin:0;padding:0}',
     'body{background:#eef2f7;color:#1e293b;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
     '.page{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 6px 30px rgba(15,23,42,.08)}',
-    '.hero{background:linear-gradient(120deg,#1e3a5f 0%,#2b4f8a 55%,#5b4bb7 100%);color:#fff;padding:38px 46px 34px}',
-    '.hero .eyebrow{font-size:12px;letter-spacing:2px;opacity:.8;margin-bottom:10px}',
-    '.hero h1{margin:0 0 8px;font-size:30px;letter-spacing:1px}',
-    '.hero .sub{margin:0;font-size:14px;opacity:.88}',
+    '.hero{background:linear-gradient(120deg,#1e3a5f 0%,#2b4f8a 55%,#5b4bb7 100%);color:#fff;padding:44px 46px;text-align:center}',
+    '.hero h1{margin:0;font-size:34px;letter-spacing:2px;text-align:center}',
     '.hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}',
     '.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:5px 13px;font-size:12.5px}',
     '.body{padding:30px 46px 46px}',
@@ -354,8 +351,9 @@
     '.dim-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}',
     '.dim-col h4{margin:0 0 3px;font-size:13.5px;color:#334155}',
     '.col-note{margin:0 0 9px;font-size:11.5px;color:#94a3b8}',
-    'ul.evi{margin:0;padding-left:18px}',
-    'ul.evi li{margin-bottom:6px;font-size:13px;color:#334155;background:#f7f9fc;border-radius:6px;padding:7px 10px;list-style:disc}',
+    'ol.evi{margin:0;padding-left:24px;list-style:decimal}',
+    'ol.evi li{margin-bottom:6px;font-size:13px;color:#334155;background:#f7f9fc;border-radius:6px;padding:7px 10px}',
+    'ol.evi li::marker{font-weight:700;color:#1e3a5f}',
     '.empty{font-size:12.5px;color:#94a3b8;background:#f7f9fc;border-radius:6px;padding:9px 11px;margin:0}',
     '.kb{background:#f7f9fc;border-left:3px solid #3b6ef5;border-radius:6px;padding:9px 12px;margin-bottom:8px;font-size:12.5px}',
     '.kb-row{display:flex;gap:8px;margin:2px 0}',
@@ -393,15 +391,7 @@
       '<body>',
       '<div class="page">',
       '<header class="hero">',
-      '<div class="eyebrow">AI · 营销传播赛道三 · 商品评论洞察</div>',
       '<h1>商品维度洞察 · 分析结果报告</h1>',
-      '<p class="sub">输入商品评论 → 自动计算「最需要改进的维度」→ 饼图高亮 + 改进建议 + 真实评论证据</p>',
-      '<div class="meta">',
-      '<span>📦 ' + esc(name) + '</span>',
-      '<span>🕒 生成时间 ' + esc(time) + '</span>',
-      '<span>🔍 ' + esc(srcLabel) + '</span>',
-      '<span>📄 静态报告 · 可离线查看 / 打印</span>',
-      '</div>',
       '</header>',
       '<div class="body">',
       metricCards(b, pie),
