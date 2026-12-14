@@ -12,17 +12,16 @@
   <!-- 置顶导航：首页 + 各批次结果页。position:fixed，下滑时始终固定在顶部 -->
   <nav class="topnav" id="topNav">
     <div class="topnav-inner">
-      <button class="nav-item nav-home" id="navHome">🏠 首页</button>
+      <button class="nav-item nav-home" id="navHome"><span class="ico"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="lbl">首页</span></button>
       <div class="nav-tabs" id="navTabs"></div>
-      <button class="nav-theme" id="themeToggle" title="切换白天 / 夜间模式"><span class="ico">🌙</span><span class="lbl">夜间</span></button>
-      <button class="nav-theme" id="fxToggle" title="开启 / 关闭趣味动效（葡萄交互）"><span class="ico">🍇</span><span class="lbl">动效</span></button>
-      <button class="nav-theme" id="settingsBtn" title="设置 · 配置大模型 API（豆包 / 火山方舟）"><span class="ico">⚙</span><span class="lbl">设置</span></button>
+      <button class="nav-theme" id="themeToggle" title="切换白天 / 夜间模式"><span class="ico"><svg class="ico-svg ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-svg ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span><span class="lbl">夜间</span></button>
+      <button class="nav-theme" id="settingsBtn" title="设置 · 配置大模型 API（豆包 / 火山方舟）"><span class="ico"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="lbl">设置</span></button>
     </div>
   </nav>
   <div class="wrap">
 
     <!-- 首页视图：统一输入 + 采集 + 分析区（两个原面板已合并为一个，避免重复输入与分析按钮） -->
-    <div id="homeView">
+    <div id="homeView" data-pane="comments">
     <!-- 赛氪式首屏：左介绍 / 右操作台（20261214 输入区上移） -->
     <header class="v2-hero">
       <div class="v2-hero-inner">
@@ -48,6 +47,12 @@
           <input type="file" id="fileInput" accept=".csv,.txt" style="display:none">
           <input type="file" id="collectImage" accept="image/*" multiple style="display:none">
         </div>
+        <!-- 手机端「评论 / 解析」切换滑块：桌面端隐藏，两栏都显示；手机端滑向评论显示输入框，滑向解析显示解析预览 -->
+        <div class="mobile-switch" id="mobileSwitch" role="tablist" aria-label="评论与解析切换">
+          <span class="mobile-switch-thumb" aria-hidden="true"></span>
+          <button type="button" class="mobile-switch-tab active" id="swComments" data-pane="comments" role="tab" aria-selected="true">评论</button>
+          <button type="button" class="mobile-switch-tab" id="swAnalysis" data-pane="analysis" role="tab" aria-selected="false">解析</button>
+        </div>
         <div class="v2-hero-card" id="inputBox">
           <div class="v2-card-title">输入评论</div>
           <div class="io-grid v2-io">
@@ -66,7 +71,7 @@
         </div>
       </div>
     </header>
-    <section class="panel">
+    <section class="panel" id="analysisPanel">
       <div class="section-title">已解析评论预览（粘贴 / 上传 / OCR 后实时显示情感标签）</div>
       <div class="scanner" id="scanner">
         <span>AI 正在解析维度与情感…</span>
@@ -288,6 +293,32 @@
       if (window.App && typeof window.App.runAnalysis === "function") window.App.runAnalysis();
       else { var r = $("runBtn"); if (r) r.click(); }
     });
+
+    // 手机端「评论 / 解析」切换滑块：只控制两个窗口的显示，不动任何引擎逻辑
+    (function () {
+      var sw = $("mobileSwitch"), hv = $("homeView");
+      var tabC = $("swComments"), tabA = $("swAnalysis");
+      if (!sw || !hv || !tabC || !tabA) return;
+      function setPane(pane) {
+        hv.setAttribute("data-pane", pane);
+        sw.setAttribute("data-pane", pane);
+        var onC = pane === "comments";
+        tabC.classList.toggle("active", onC);
+        tabA.classList.toggle("active", !onC);
+        tabC.setAttribute("aria-selected", onC ? "true" : "false");
+        tabA.setAttribute("aria-selected", onC ? "false" : "true");
+      }
+      tabC.addEventListener("click", function () { setPane("comments"); });
+      tabA.addEventListener("click", function () { setPane("analysis"); });
+      // 上传 CSV/TXT 或截图 OCR 选定文件后：滑块自动滑回「评论」，让用户输入/核对
+      ["fileInput", "collectImage"].forEach(function (id) {
+        var f = $(id);
+        if (f) f.addEventListener("change", function (e) {
+          if (e.target.files && e.target.files.length) setPane("comments");
+        });
+      });
+      setPane("comments");
+    })();
   })();
   </script>
 </body>
