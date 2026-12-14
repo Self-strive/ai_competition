@@ -6,6 +6,7 @@
   <title>AI 商品维度洞察引擎 · 待改进自动计算器</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="assets/style.css?v=20261108b">
+  <link rel="stylesheet" href="assets/skin-v2.css?v=20261214a">
 </head>
 <body>
   <!-- 置顶导航：首页 + 各批次结果页。position:fixed，下滑时始终固定在顶部 -->
@@ -19,40 +20,58 @@
     </div>
   </nav>
   <div class="wrap">
-    <header class="top">
-      <div class="badge"><span class="dot"></span> AI · 营销传播赛道三 · 零成本可复算</div>
-      <h1 class="title">AI 商品维度洞察引擎</h1>
-      <div class="subtitle">输入商品评论 → 自动计算「最需要改进的维度」→ 饼图高亮 + 改进建议 + 真实评论证据</div>
-    </header>
 
     <!-- 首页视图：统一输入 + 采集 + 分析区（两个原面板已合并为一个，避免重复输入与分析按钮） -->
     <div id="homeView">
-    <section class="panel">
-      <div class="section-title">📝 评论输入与采集（粘贴 / 上传 / 截图 OCR，任一种方式均可）</div>
-      <div class="io-grid">
-        <div>
-          <textarea id="input" placeholder="在此粘贴商品评论，每行一条。例如：&#10;收到的葡萄很不新鲜，一半都坏了，太失望了&#10;物流太慢了，等了五天还没到&#10;客服态度差，售后推诿不肯赔&#10;&#10;也可以：① 点右侧「📂 上传评论 CSV / TXT」；② 点「📷 截图 OCR 识别」上传商品页截图；③ 直接 Ctrl+V 粘贴截图。下方列表会实时显示每条评论的情感标签。"></textarea>
-        </div>
-        <div class="side-tools">
-          <div class="field">
-            <label>商品名称（可选，用于标记这批评论）</label>
-            <input type="text" id="product" placeholder="如：山东阳光玫瑰葡萄">
+    <!-- 赛氪式首屏：左介绍 / 右操作台（20261214 输入区上移） -->
+    <header class="v2-hero">
+      <div class="v2-hero-inner">
+        <div class="v2-hero-copy">
+          <h1 class="v2-title">AI 商品维度洞察引擎</h1>
+          <p class="v2-lead">输入商品评论 → 自动计算「最需要改进的维度」→ 饼图高亮 + 改进建议 + 真实评论证据</p>
+          <div class="v2-stats">
+            <div><b>9</b><span>大改进维度</span></div>
+            <div><b>100</b><span>条标注评测样本</span></div>
+            <div><b>87.5%</b><span>维度命中率</span></div>
+            <div><b>0</b><span>元成本 · 本地可复算</span></div>
           </div>
-          <button class="btn" id="loadDemo">⚡ 载入示例评论</button>
-          <label class="btn" for="fileInput">📂 上传评论 CSV / TXT</label>
+        </div>
+        <!-- 三个操作按钮移到首屏中间空白列，纵向排列并放大 -->
+        <div class="v2-hero-actions">
+          <nav class="v2-quick" aria-label="快捷操作">
+            <button type="button" class="v2-quick-item" id="quickUpload">上传 CSV / TXT</button>
+            <button type="button" class="v2-quick-item" id="ocrBtn">截图 OCR</button>
+            <button type="button" class="v2-quick-item v2-quick-run" id="quickRunBtn">开始分析</button>
+          </nav>
+          <!-- 隐藏载体：app.js 直接绑定 loadDemo，保留元素避免脚本报错 -->
+          <button type="button" id="loadDemo" class="runBtn-proxy" aria-hidden="true"></button>
           <input type="file" id="fileInput" accept=".csv,.txt" style="display:none">
-          <button class="btn btn-ocr" id="ocrBtn">📷 截图 OCR 识别（可多选）</button>
           <input type="file" id="collectImage" accept="image/*" multiple style="display:none">
-          <div class="hint">CSV 自动识别含「评论/评价/review」的列；TXT 每行一条；截图 OCR 识别中文评论（联网或已配置离线引擎时可用）。全部在本地浏览器计算，数据不上传。</div>
-          <button class="btn btn-primary grape-submit" id="runBtn" title="点击摘葡萄，开始分析评论" aria-label="开始分析评论（葡萄提交按钮）">🚀 分析</button>
-          <div class="grape-hint" id="grapeHint"><span class="gh-ico">👆</span>点击葡萄开始分析</div>
+        </div>
+        <div class="v2-hero-card" id="inputBox">
+          <div class="v2-card-title">输入评论</div>
+          <div class="io-grid v2-io">
+            <div>
+              <textarea id="input" placeholder="在此粘贴商品评论，每行一条。也可点上方「上传 CSV / TXT」或「截图 OCR」，或直接 Ctrl+V 粘贴截图。"></textarea>
+            </div>
+            <div class="side-tools">
+              <div class="field">
+                <label>商品名称（可选）</label>
+                <input type="text" id="product" placeholder="如：山东阳光玫瑰葡萄">
+              </div>
+              <!-- 大葡萄提交按钮已移除，改由左侧胶囊「🚀 开始分析」统一触发；保留隐藏载体供原脚本绑定 -->
+              <button type="button" id="runBtn" class="runBtn-proxy" title="开始分析评论" aria-label="开始分析评论"></button>
+            </div>
+          </div>
         </div>
       </div>
+    </header>
+    <section class="panel">
+      <div class="section-title">已解析评论预览（粘贴 / 上传 / OCR 后实时显示情感标签）</div>
       <div class="scanner" id="scanner">
         <span>AI 正在解析维度与情感…</span>
         <div class="bar"><i></i></div>
       </div>
-
       <!-- 采集 / 解析结果预览：与上方输入框联动（粘贴、上传、OCR 结果都汇总到这里），情感标签由模型实时判定 -->
       <div class="collector">
         <div class="collect-preview-title">已解析 / 已识别结果（前 50 条，情感标签由模型实时判定）</div>
@@ -216,5 +235,60 @@
   <script src="assets/gsap.min.js?v=20261028b"></script>
   <script>window.gsap||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>');</script>
   <script src="assets/grape.js?v=20261028b"></script>
+  <!-- 首屏胶囊按钮接线：把左侧快捷入口接到已有功能（不改动任何原引擎 JS） -->
+  <script>
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function wire(id, fn) { var el = $(id); if (el) el.addEventListener("click", fn); }
+    // 示例评论：沿用原来「载入示例评论」的全套数据（APP_DATA.DEMO）
+    // 以「灰色占位态」显示：不输入时展示示例，一开始输入/点击就自动清空，离开且为空时恢复
+    function demoText() { return ((window.APP_DATA && window.APP_DATA.DEMO) || []).join("\n"); }
+    var t = $("input");
+    var placeholderOn = false;
+    var suppressClear = false;
+    function setPlaceholder(on) {
+      if (!t) return;
+      t.classList.toggle("is-placeholder", on);
+      placeholderOn = on;
+    }
+    function fillDemo() {
+      var text = demoText();
+      if (!t || !text) return false;
+      t.value = text;
+      setPlaceholder(true);
+      suppressClear = true;
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+      suppressClear = false;
+      var p = $("product");
+      if (p && !p.value.trim()) p.value = "示例·山东阳光玫瑰葡萄";
+      return true;
+    }
+    function clearPlaceholder() {
+      if (!t || !placeholderOn) return;
+      t.value = "";
+      setPlaceholder(false);
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    // 初始：以占位态显示示例
+    fillDemo();
+    if (t) {
+      t.addEventListener("focus", clearPlaceholder);
+      // 直接粘贴 / 输入（未触发 focus 的情况）同样清空占位
+      t.addEventListener("input", function () { if (placeholderOn && !suppressClear) clearPlaceholder(); });
+      // 离开输入框且内容为空：恢复占位示例
+      t.addEventListener("blur", function () { if (!t.value.trim()) fillDemo(); });
+    }
+    wire("quickUpload", function () { var f = $("fileInput"); if (f) f.click(); });
+    wire("quickRunBtn", function () {
+      var hasText = t && t.value.trim();
+      var hasCollected = window.Collector && typeof window.Collector.getComments === "function" && window.Collector.getComments().length;
+      // 没输入（占位态）时直接用这套示例分析
+      if (!hasText && !hasCollected) fillDemo();
+      // 大葡萄已移除：直接走统一分析入口，不再播放隐藏葡萄的摘取动画
+      if (window.App && typeof window.App.runAnalysis === "function") window.App.runAnalysis();
+      else { var r = $("runBtn"); if (r) r.click(); }
+    });
+  })();
+  </script>
 </body>
 </html>
