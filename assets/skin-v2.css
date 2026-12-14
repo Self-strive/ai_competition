@@ -245,3 +245,98 @@ html[data-theme="dark"] .v2-hero-card textarea#input {
 
 /* ---------- 隐藏底部采集按钮组（与上方入口重复，20261214） ---------- */
 .collect-btns { display: none !important; }
+
+/* ===========================================================
+   手机端精细适配（20261214 第二轮反馈）
+   ① 顶部导航整条可横向滑动，右侧「设置」不再被截断
+   ② 标题不再断字；数据区改 2×2 网格整齐填充
+   ③ 三个操作按钮手机上全宽纵排，白卡留白收紧
+   =========================================================== */
+@media (max-width: 760px) {
+  /* ① 顶部导航：四个按钮均分填满整行、文字居中；结果标签多时可横向滑动 */
+  .topnav-inner {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 8px 12px !important; gap: 6px;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav-inner > button { flex: 1 1 0; min-width: 74px; justify-content: center; }
+  .topnav-inner > .nav-tabs { flex: 0 0 auto; overflow: visible; }
+  .nav-item, .nav-theme { margin-left: 0 !important; }
+
+  /* 页面留白收紧 */
+  .wrap { padding: 76px 10px 40px !important; }
+
+  /* ② 首屏：标题均衡换行（不再单字掉行） */
+  .v2-hero { padding: 24px 16px 20px; border-radius: 14px; }
+  .v2-title { font-size: 24px; letter-spacing: 0; line-height: 1.35; text-wrap: balance; }
+  .v2-lead { font-size: 12.5px; line-height: 1.7; margin-bottom: 18px; }
+
+  /* 数据区：2×2 网格居中，四项整齐填充 */
+  .v2-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 18px 10px; justify-content: center; padding-top: 22px;
+  }
+  .v2-stats > div { width: 100%; min-width: 0; }
+  .v2-stats b { font-size: 38px; }
+  .v2-stats span { font-size: 12.5px; letter-spacing: 0; white-space: normal; }
+
+  /* ③ 三个操作按钮：全宽纵排 */
+  .v2-quick { flex-direction: column; flex-wrap: nowrap; }
+  .v2-quick-item { width: 100%; flex: none; font-size: 14px; padding: 13px 10px; }
+
+  /* 输入卡：留白与输入框高度收紧 */
+  .v2-hero-card { padding: 16px 14px 12px; }
+  .v2-hero-card textarea#input { min-height: 180px; height: 180px; font-size: 12.5px; }
+}
+
+/* ===========================================================
+   手机端「评论 / 解析」切换滑块（20261214 第三轮反馈）
+   桌面端默认隐藏，两窗口都显示；手机端显示滑块，按 homeView[data-pane] 互斥显示
+   =========================================================== */
+.mobile-switch { display: none !important; }
+
+@media (max-width: 760px) {
+  /* 滑块本体：iOS 分段控件风格，位于三按钮与两窗口之间 */
+  .mobile-switch {
+    display: flex !important; position: relative;
+    width: 100%; max-width: 560px; justify-self: center;
+    margin: 0 0 14px; padding: 4px; box-sizing: border-box;
+    background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .38);
+    border-radius: 999px;
+  }
+  .mobile-switch-thumb {
+    position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px);
+    background: #fff; border-radius: 999px; box-shadow: 0 3px 10px rgba(4, 62, 56, .26);
+    transition: transform .26s cubic-bezier(.4, 0, .2, 1);
+  }
+  .mobile-switch[data-pane="analysis"] .mobile-switch-thumb { transform: translateX(100%); }
+  .mobile-switch-tab {
+    position: relative; z-index: 1; flex: 1 1 0; min-width: 0;
+    border: 0; background: transparent; cursor: pointer; font-family: inherit;
+    padding: 10px 4px; font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, .92);
+    transition: color .2s;
+  }
+  .mobile-switch-tab.active { color: var(--v2-primary-d); }
+
+  /* 两窗口互斥：评论=输入框，解析=解析预览面板；三个操作按钮两种模式下都保留 */
+  #homeView[data-pane="comments"] #analysisPanel { display: none !important; }
+  #homeView[data-pane="analysis"] .v2-hero-card { display: none !important; }
+  /* 解析模式下解析面板上移贴合滑块 */
+  #homeView[data-pane="analysis"] #analysisPanel { margin-top: 0; }
+
+  /* 页脚：手机端隐藏（桌面端保留原样） */
+  footer.foot { display: none !important; }
+}
+
+/* ---------- 导航线性极简 SVG 图标（细线描边风，桌面/手机通用） ---------- */
+.nav-item .ico, .nav-theme .ico { display: inline-flex; align-items: center; justify-content: center; }
+.ico-svg {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+/* 主题按钮：默认（夜间主题）显月亮，日间主题显太阳；图标由 CSS 切换，JS 不再改 textContent */
+#themeToggle .ico-sun { display: none; }
+html[data-theme="light"] #themeToggle .ico-moon { display: none; }
+html[data-theme="light"] #themeToggle .ico-sun { display: inline-block; }

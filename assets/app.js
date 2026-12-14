@@ -456,7 +456,7 @@
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     if (themeBtn) {
-      themeBtn.querySelector(".ico").textContent = (t === "light") ? "☀️" : "🌙";
+      // 图标为内联 SVG，由 CSS 依 data-theme 显隐太阳/月亮，这里只切换文字标签
       themeBtn.querySelector(".lbl").textContent = (t === "light") ? "日间" : "夜间";
     }
     try { localStorage.setItem("app_theme", t); } catch (e) {}
