@@ -391,7 +391,14 @@
       var finalName = (name && name.trim()) || defaultName();
       doAnalyze(comments, finalName);
     },
-    runAnalysis: runAnalysis
+    runAnalysis: runAnalysis,
+    // Agent 编排层专用：用 Agent 已算好的结果直接建批次并展示，避免重复分析
+    showAnalysis: function (comments, name, preset) {
+      var finalName = (name && name.trim()) || defaultName();
+      var b = createBatch(comments, finalName, preset);
+      showBatch(b.id);
+      return b.id;
+    }
   };
 
   /* ---------- 初始化 ---------- */
