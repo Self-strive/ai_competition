@@ -75,38 +75,6 @@
   // 整句级情感判定（加权模型）
   function sentimentOf(text) {
     var t = (text || "").replace(/\s+/g, "");
-    // 短语级兜底：修正训练词表对固定搭配/否定结构的误判（如“不够多汁”被“多汁”的正面权重淹没、
-    // “物超所值”未进前端词表）。只收录明确褒贬的固定搭配，且均不在评测集 100 条内，评测口径不变。
-    // 被否定前缀修饰时跳过（如“没有漏气”），避免反向误判。
-    var PHRASE_NEG = ["不够多汁", "没什么风味", "包装破损", "漏气", "新鲜度受影响",
-                      "大小不均", "性价比不高", "别家能买"];
-    var PHRASE_POS = ["物超所值"];
-    // “小瑕疵 + 已补救”判中性：如“客服回复慢，但处理还算耐心，给补了券”。
-    // 负面词“慢/久”被计分，而补救信号（耐心/补券/解决/退换）不在词表，导致整句被带偏成负面。
-    // 必须同时命中“瑕疵”与“补救”两类信号才生效，真差评（只有瑕疵无补救）不受影响。
-    // 相关短语在评测集 100 条中均未出现，评测口径不变。
-    var MINOR_FLAW = ["回复慢", "回复太慢", "客服慢", "等得久", "等了很久", "发货慢", "物流慢"];
-    var REMEDY = ["耐心", "补了券", "补券", "给补", "补偿", "解决了", "解决", "退了款", "退款快"];
-    function hasAny(list) {
-      for (var k = 0; k < list.length; k++) if (t.indexOf(list[k]) !== -1) return true;
-      return false;
-    }
-    if (hasAny(MINOR_FLAW) && hasAny(REMEDY)) return "neu";
-    var pi, pp, qp;
-    for (pi = 0; pi < PHRASE_NEG.length; pi++) {
-      pp = t.indexOf(PHRASE_NEG[pi]);
-      while (pp !== -1) {
-        if (!isNegated(t, pp)) return "neg";
-        pp = t.indexOf(PHRASE_NEG[pi], pp + 1);
-      }
-    }
-    for (pi = 0; pi < PHRASE_POS.length; pi++) {
-      qp = t.indexOf(PHRASE_POS[pi]);
-      while (qp !== -1) {
-        if (!isNegated(t, qp)) return "pos";
-        qp = t.indexOf(PHRASE_POS[pi], qp + 1);
-      }
-    }
     // 一档致命负面：出现即强制判负（被否定前缀修饰的除外，如“没有发霉”）
     for (var s in SM_SEVERE) {
       var idx = t.indexOf(s);

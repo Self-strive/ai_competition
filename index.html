@@ -73,15 +73,6 @@
     </header>
     <section class="panel" id="analysisPanel">
       <div class="section-title">已解析评论预览（粘贴 / 上传 / OCR 后实时显示情感标签）</div>
-      <!-- Agent 执行流水线：点「开始分析」后逐步显示 6 个工具调用，跑完自动进入结果页 -->
-      <div class="agent-flow" id="agentFlow" style="display:none">
-        <div class="agent-flow-head">
-          <span class="agent-badge">AGENT</span>
-          <span class="agent-flow-title">智能体正在自动执行分析任务</span>
-        </div>
-        <div class="agent-steps" id="agentSteps"></div>
-        <div class="agent-summary" id="agentSummary"></div>
-      </div>
       <div class="scanner" id="scanner">
         <span>AI 正在解析维度与情感…</span>
         <div class="bar"><i></i></div>
@@ -237,8 +228,6 @@
   <script src="assets/data.js?v=20261108b"></script>
   <script src="assets/sentiment_model.js?v=20261108b"></script>
   <script src="assets/engine.js?v=20261108b"></script>
-  <script src="assets/segment.js?v=20261215"></script>
-  <script src="assets/agent.js?v=20261215"></script>
   <script src="assets/chart.js?v=20261108b"></script>
   <script src="assets/collector.js?v=20261108b"></script>
   <script src="assets/settings.js?v=20261108b"></script>
@@ -295,65 +284,14 @@
       t.addEventListener("blur", function () { if (!t.value.trim()) fillDemo(); });
     }
     wire("quickUpload", function () { var f = $("fileInput"); if (f) f.click(); });
-    function classicRun() {
-      if (window.App && typeof window.App.runAnalysis === "function") window.App.runAnalysis();
-      else { var r = $("runBtn"); if (r) r.click(); }
-    }
     wire("quickRunBtn", function () {
       var hasText = t && t.value.trim();
       var hasCollected = window.Collector && typeof window.Collector.getComments === "function" && window.Collector.getComments().length;
       // 没输入（占位态）时直接用这套示例分析
       if (!hasText && !hasCollected) fillDemo();
-      // ===== Agent 模式：编排器自动分步执行，逐步显示流水线，跑完进入结果页 =====
-      if (window.Agent && typeof window.Agent.run === "function" && window.App && typeof window.App.showAnalysis === "function") {
-        var flow = $("agentFlow"), stepsBox = $("agentSteps"), summary = $("agentSummary");
-        var inputText = (t && t.value.trim()) || "";
-        var collected = (window.Collector && typeof window.Collector.getComments === "function") ? window.Collector.getComments() : [];
-        var prodEl = $("product");
-        var prodName = (prodEl && prodEl.value.trim()) || "商品";
-        if (flow) flow.style.display = "block";
-        if (stepsBox) stepsBox.innerHTML = "";
-        if (summary) summary.innerHTML = "";
-        // 手机端：分析时自动切到「解析」窗口，让用户看到流水线
-        if (window.__agentSetPane) window.__agentSetPane("analysis"); else { hv.setAttribute("data-pane","analysis"); sw.setAttribute("data-pane","analysis"); }
-        window.Agent.run({ text: inputText, comments: collected, product: prodName }, function (p) {
-          if (!stepsBox) return;
-          var row = stepsBox.querySelector('[data-step="' + p.id + '"]');
-          if (!row) {
-            row = document.createElement("div");
-            row.className = "agent-step";
-            row.setAttribute("data-step", p.id);
-            row.innerHTML = '<span class="agent-step-no">' + p.index + '</span>' +
-              '<span class="agent-step-name">' + p.label + '</span>' +
-              '<span class="agent-step-tool">' + p.tool + '</span>' +
-              '<span class="agent-step-detail"></span>' +
-              '<span class="agent-step-dot"></span>';
-            stepsBox.appendChild(row);
-          }
-          row.className = "agent-step" + (p.status === "running" ? " running" : " done");
-          var d = row.querySelector(".agent-step-detail");
-          if (d) d.textContent = p.detail || (p.status === "running" ? "执行中…" : "完成");
-        }).then(function (res) {
-          if (summary) {
-            var seg = res.segmentation && res.segmentation.keywords || [];
-            var kw = seg.slice(0, 8).map(function (x) { return x.word; }).join(" · ");
-            var sen = res.sentiment || {};
-            summary.innerHTML = '<div class="agent-kw"><b>高频词</b>：' + (kw || "—") + '</div>' +
-              '<div class="agent-kw"><b>情感分布</b>：负面 ' + (sen.neg||0) + ' · 正面 ' + (sen.pos||0) + ' · 中性 ' + (sen.neu||0) +
-              (res.topDim ? ' · <b>最紧迫维度</b>：' + res.topDim : '') + '</div>';
-          }
-          setTimeout(function () {
-            if (flow) flow.style.display = "none";
-            window.App.showAnalysis(res.comments, prodName, res.analysis);
-          }, 480);
-        }).catch(function (e) {
-          if (summary) summary.innerHTML = '<div class="agent-kw">Agent 执行异常，已改用经典模式：' + ((e && e.message) || "未知错误") + '</div>';
-          setTimeout(classicRun, 400);
-        });
-        return;
-      }
-      // 降级：Agent 模块未加载时走经典入口
-      classicRun();
+      // 大葡萄已移除：直接走统一分析入口，不再播放隐藏葡萄的摘取动画
+      if (window.App && typeof window.App.runAnalysis === "function") window.App.runAnalysis();
+      else { var r = $("runBtn"); if (r) r.click(); }
     });
 
     // 手机端「评论 / 解析」切换滑块：只控制两个窗口的显示，不动任何引擎逻辑
@@ -372,7 +310,6 @@
       }
       tabC.addEventListener("click", function () { setPane("comments"); });
       tabA.addEventListener("click", function () { setPane("analysis"); });
-      window.__agentSetPane = setPane; // 供 Agent 分析时切换到解析窗口
       // 上传 CSV/TXT 或截图 OCR 选定文件后：滑块自动滑回「评论」，让用户输入/核对
       ["fileInput", "collectImage"].forEach(function (id) {
         var f = $(id);
