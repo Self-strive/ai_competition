@@ -53,6 +53,11 @@
           <button type="button" class="mobile-switch-tab active" id="swComments" data-pane="comments" role="tab" aria-selected="true">评论</button>
           <button type="button" class="mobile-switch-tab" id="swAnalysis" data-pane="analysis" role="tab" aria-selected="false">解析</button>
         </div>
+        <!-- 手机端豆包分析进度条：位于「评论 / 解析」切换下方、输入框上方；桌面端隐藏，手机端分析时由 app.js 显示 -->
+        <div class="mobile-scanner" id="mobileScanner" aria-hidden="true">
+          <span>AI 正在解析维度与情感…</span>
+          <div class="bar"><i></i></div>
+        </div>
         <div class="v2-hero-card" id="inputBox">
           <div class="v2-card-title">输入评论</div>
           <div class="io-grid v2-io">

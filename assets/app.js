@@ -11,6 +11,7 @@
   var productEl = $("product");
   var runBtn = $("runBtn");
   var scanner = $("scanner");
+  var mobileScanner = $("mobileScanner"); // 手机端红框区域进度条，与桌面 scanner 同步
   var homeView = $("homeView");
   var resultView = $("resultView");
   var resultTitle = $("resultTitle");
@@ -261,7 +262,7 @@
   // 进度控制器：豆包是一次性（或分批）HTTP 请求，调用期间没有真实进度信号，
   // 因此进度条只作「缓慢耐心指示」——匀速慢爬、封顶 92%，绝不提前虚标 99%；
   // 只有豆包真正返回（done）才跳 100%。真实进度由「已等待秒数」体现，多批时叠加真实台阶。
-  function makeProgress(span, fill) {
+  function makeProgress(span, fill, span2, fill2) {
     var k = 0, total = 1, done = false, displayed = 0, timer = null;
     var t0 = Date.now();
     var PACE = 0.2;     // 每 120ms 约 +0.2%（≈1.7%/秒），缓慢匀速上升
@@ -272,8 +273,11 @@
       return "☁ 豆包分析中 · " + Math.round(displayed) + "%（第 " + Math.min(k + 1, total) + "/" + total + " 批 · 已 " + sec + " 秒）";
     }
     function paint() {
-      if (span) span.textContent = fmt();
+      var txt = fmt();
+      if (span) span.textContent = txt;
+      if (span2) span2.textContent = txt;
       if (fill) { fill.style.animation = "none"; fill.style.width = displayed + "%"; }
+      if (fill2) { fill2.style.animation = "none"; fill2.style.width = displayed + "%"; }
     }
     timer = setInterval(function () {
       if (done) { displayed = 100; paint(); clearInterval(timer); timer = null; return; }
@@ -301,28 +305,38 @@
     scanner.style.display = "flex";
     var span = scanner.querySelector("span");
     var fill = scanner.querySelector(".bar i");
+    var mSpan = mobileScanner && mobileScanner.querySelector("span");
+    var mFill = mobileScanner && mobileScanner.querySelector(".bar i");
     if (fill) { fill.style.animation = ""; fill.style.width = ""; } // 复位：本地模式用默认滑动动画
+    if (mFill) { mFill.style.animation = ""; mFill.style.width = ""; }
     span && (span.textContent = "AI 正在解析维度与情感…");
+    mSpan && (mSpan.textContent = "AI 正在解析维度与情感…");
 
     if (window.Settings && window.Settings.isCloudOn() && window.CloudAnalyzer) {
       span && (span.textContent = "☁ 豆包准备中…");
-      var prog = makeProgress(span, fill);
+      mSpan && (mSpan.textContent = "☁ 豆包准备中…");
+      mobileScanner && mobileScanner.classList.add("show"); // 手机端红框区域显示进度条
+      var prog = makeProgress(span, fill, mSpan, mFill);
       window.CloudAnalyzer.analyzeComments(comments, name, function (p) { prog.update(p); }).then(function (res) {
         prog.stop();
         scanner.style.display = "none";
+        mobileScanner && mobileScanner.classList.remove("show");
         var b = createBatch(comments, name, res);
         showBatch(b.id);
       }).catch(function (e) {
         prog.stop();
         scanner.style.display = "none";
+        mobileScanner && mobileScanner.classList.remove("show");
         var b = createBatch(comments, name);   // 回退本地
         showBatch(b.id);
         window.toast && window.toast("云端分析失败，已自动改用本地引擎：" + (e && e.message ? e.message : "未知错误"), "err");
       });
     } else {
+      mobileScanner && mobileScanner.classList.add("show"); // 本地模式也在手机端显示进度条
       setTimeout(function () {
         var b = createBatch(comments, name);
         scanner.style.display = "none";
+        mobileScanner && mobileScanner.classList.remove("show");
         showBatch(b.id);
       }, 900);
     }
